@@ -1,0 +1,260 @@
+/* ============================================================
+   BOARDGAME ARENA — "Tabletop Sketch" Design System
+   colors_and_type.css
+
+   Foundations: color tokens (primitive + semantic) and the
+   type system. Import this file, then use the semantic
+   variables / utility classes in your designs.
+
+   FONTS: Bricolage Grotesque (headline), Work Sans (body),
+   JetBrains Mono (label). All three are Google Fonts and are
+   loaded below via @import. If you need offline/self-hosted
+   files, drop them in fonts/ and swap the @import for
+   @font-face rules — the family names are unchanged.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Work+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400..700&display=swap');
+
+:root {
+  /* ----------------------------------------------------------
+     1. PRIMITIVE COLOR TOKENS  (raw palette — avoid using
+        these directly in product code; prefer semantic tokens)
+     ---------------------------------------------------------- */
+
+  /* Primary — Arena Red (#E63946) */
+  --red-50:  #FDECEE;
+  --red-100: #FBD0D4;
+  --red-200: #F5A3AA;
+  --red-300: #EF6B76;
+  --red-400: #E63946;   /* base / brand primary */
+  --red-500: #C92A38;   /* hover / pressed solid */
+  --red-600: #A11F2B;
+  --red-700: #76151E;
+  --red-800: #4A0D13;
+  --red-900: #260608;
+
+  /* Secondary — Sunbeam Amber (#FFB703) */
+  --amber-50:  #FFF6E0;
+  --amber-100: #FFE9B3;
+  --amber-200: #FFD566;
+  --amber-300: #FFC42E;
+  --amber-400: #FFB703;  /* base */
+  --amber-500: #D69500;
+  --amber-600: #A87400;
+  --amber-700: #7A5400;
+  --amber-800: #4D3500;
+  --amber-900: #2B1D00;
+
+  /* Tertiary — Game Table Teal (#219EBC) */
+  --teal-50:  #E2F4F9;
+  --teal-100: #B8E3ED;
+  --teal-200: #7FCBDD;
+  --teal-300: #45B0CC;
+  --teal-400: #219EBC;  /* base */
+  --teal-500: #1A809A;
+  --teal-600: #146074;
+  --teal-700: #0E4350;
+  --teal-800: #08272F;
+  --teal-900: #04161A;
+
+  /* Neutral — warm "paper" greys (base #FFFAF6) */
+  --paper:       #FFFAF6;  /* app background */
+  --neutral-50:  #FBF6F1;
+  --neutral-100: #F2ECE5;  /* card / inset surface */
+  --neutral-200: #E4DDD4;  /* hairline / track */
+  --neutral-300: #CFC6BC;
+  --neutral-400: #ABA199;
+  --neutral-500: #837A72;
+  --neutral-600: #5E564F;
+  --neutral-700: #403A35;
+  --neutral-800: #26211D;
+  --neutral-900: #15110E;
+
+  /* Ink — near-black used for sketch outlines & headings */
+  --ink:        #1C1815;   /* primary text, sketch stroke */
+  --ink-soft:   #473D37;   /* body copy (warm brown-charcoal) */
+
+  /* ----------------------------------------------------------
+     2. SEMANTIC COLOR TOKENS  (use these in product code)
+     ---------------------------------------------------------- */
+  --bg:            var(--paper);
+  --surface:       #FFFFFF;
+  --surface-inset: var(--neutral-100);
+
+  --fg1:           var(--ink);          /* headings, high-emphasis */
+  --fg2:           var(--ink-soft);     /* body */
+  --fg3:           var(--neutral-500);  /* captions, placeholder */
+  --fg-on-color:   #FFFFFF;             /* text on red/teal fills */
+  --fg-on-amber:   var(--ink);          /* text on amber fill */
+
+  --primary:        var(--red-400);
+  --primary-hover:  var(--red-500);
+  --primary-press:  var(--red-600);
+  --secondary:      var(--amber-400);
+  --secondary-hover:var(--amber-500);
+  --tertiary:       var(--teal-400);
+  --tertiary-hover: var(--teal-500);
+
+  --accent-link:    var(--teal-500);
+  --success:        var(--teal-400);
+  --warning:        var(--amber-400);
+  --danger:         var(--red-400);
+
+  --border:         var(--neutral-200);
+  --border-strong:  var(--ink);         /* the signature sketch outline */
+  --track:          var(--neutral-200);
+
+  /* ----------------------------------------------------------
+     3. SHAPE, BORDER & ELEVATION
+     ---------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --stroke-hand: 2.5px;          /* hand-drawn outline weight */
+  --border-sketch: var(--stroke-hand) solid var(--ink);
+
+  /* "Sticker" shadow: hard offset, no blur — the cut-out look */
+  --shadow-sticker:    4px 4px 0 0 var(--ink);
+  --shadow-sticker-sm: 3px 3px 0 0 var(--ink);
+  --shadow-sticker-lg: 6px 6px 0 0 var(--ink);
+  /* Soft ambient shadow for floating surfaces (cards on canvas) */
+  --shadow-soft: 0 6px 20px -8px rgba(28,24,21,0.25);
+  --shadow-pop:  0 2px 0 0 rgba(28,24,21,0.18);
+
+  /* ----------------------------------------------------------
+     4. SPACING SCALE  (4px base)
+     ---------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ----------------------------------------------------------
+     5. TYPE FAMILIES
+     ---------------------------------------------------------- */
+  --font-headline: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --font-body:     'Work Sans', system-ui, sans-serif;
+  --font-label:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type scale (mobile-first; clamp for fluid up-scaling) */
+  --fs-display: clamp(40px, 9vw, 64px);
+  --fs-h1:      clamp(32px, 6.5vw, 44px);
+  --fs-h2:      clamp(24px, 4.5vw, 30px);
+  --fs-h3:      20px;
+  --fs-body-lg: 18px;
+  --fs-body:    16px;
+  --fs-sm:      14px;
+  --fs-label:   13px;
+  --fs-caption: 12px;
+
+  --lh-tight: 1.02;
+  --lh-snug:  1.18;
+  --lh-body:  1.55;
+}
+
+/* ============================================================
+   6. SEMANTIC TYPE CLASSES
+   ============================================================ */
+.ds-display {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+}
+h1, .ds-h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  color: var(--fg1);
+}
+h2, .ds-h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+h3, .ds-h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  color: var(--fg1);
+}
+body, p, .ds-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg2);
+}
+.ds-body-lg { font-size: var(--fs-body-lg); line-height: var(--lh-body); }
+.ds-lead {           /* italic intro paragraph (e.g. game blurbs) */
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--fg2);
+}
+small, .ds-sm { font-size: var(--fs-sm); }
+
+.ds-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+.ds-caption {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.02em;
+  color: var(--fg3);
+}
+code, .ds-code {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  color: var(--fg1);
+}
+
+/* ============================================================
+   7. SIGNATURE UTILITIES
+   ============================================================ */
+/* The cut-out sticker outline that defines the brand */
+.ds-sketch {
+  border: var(--border-sketch);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker);
+  background: var(--surface);
+}
+/* Hand-drawn underline accent (use under inline emphasis) */
+.ds-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+/* Dashed rule divider */
+.ds-divider {
+  border: none;
+  border-top: 3px dashed var(--ink);
+  opacity: 0.85;
+}
