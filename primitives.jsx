@@ -265,11 +265,21 @@ function PhoneFrame({ children }) {
   );
 }
 
-/* ---------- BgaLogo: the brand wordmark (recolored to unified blue) ---------- */
-function BgaLogo({ height = 26, style = {} }) {
-  return (
+/* ---------- BgaLogo: the brand wordmark (recolored to unified blue) ----------
+   Clickable everywhere — tapping it returns to the Feed (home). Pass nav={false}
+   for a purely decorative lockup (e.g. inside a printed leaflet illustration). */
+function BgaLogo({ height = 26, style = {}, nav = true }) {
+  const img = (
     <img src="images/bga-logo.svg" alt="Boardgame Arena" draggable={false}
       style={{ height, width: 'auto', display: 'block', flex: 'none', ...style }} />
+  );
+  if (!nav) return img;
+  return (
+    <button type="button" aria-label="Go to feed" className="bga-logo-btn"
+      onClick={() => { if (window.__bgaGo) window.__bgaGo('feed'); }}
+      style={{ padding: 0, border: 'none', background: 'none', cursor: 'pointer', display: 'inline-flex', lineHeight: 0, flex: 'none' }}>
+      {img}
+    </button>
   );
 }
 

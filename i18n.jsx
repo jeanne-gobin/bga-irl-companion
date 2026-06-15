@@ -239,7 +239,54 @@
     'Strategic Intermission': 'Entracte stratégique',
     'The Cliffhanger of June': 'Le suspense de juin',
 
+    /* session detail (S11) + game review (S12) */
+    'Play again': 'Rejouer',
+    'Relive your winning run': 'Revivez votre partie gagnante',
+    'NOTABLE MOVES': 'COUPS MARQUANTS',
+    'GAME REVIEW': 'ANALYSE DE PARTIE',
+    'REVIEW': 'REVUE',
+    'BEST MOVE': 'MEILLEUR COUP',
+    'What happened': 'Ce qui s’est passé',
+    'Could have played': 'Vous auriez pu jouer',
+    'Drew 2 cards — no route claimed': 'A pioché 2 cartes — aucune route prise',
+    'Top Contributor': 'Top contributeur',
+    'Ask about this move…': 'Posez une question sur ce coup…',
+    'Why was move 3 the best play?': 'Pourquoi le coup 3 était-il le meilleur ?',
+    /* KPI labels + values */
+    'Win streak vs Sophie': 'Série de victoires contre Sophie',
+    'Longest route claimed': 'Plus longue route prise',
+    'Tickets completed': 'Destinations terminées',
+    'Turns played': 'Tours joués',
+    '3 in a row': '3 d’affilée',
+    /* highlights */
+    "You blocked Sophie's key route on turn 8.": 'Vous avez bloqué la route clé de Sophie au tour 8.',
+    'Your longest route gave you a +10 bonus.': 'Votre plus longue route vous a donné un bonus de +10.',
+    /* move descriptions */
+    'Alex claims the short route Kansas City → Saint Louis.': 'Alex prend la petite route Kansas City → Saint Louis.',
+    'Alex draws two train car cards instead of claiming a route.': 'Alex pioche deux cartes wagon au lieu de prendre une route.',
+    "Alex blocks Sophie's route by claiming Chicago → Pittsburgh.": 'Alex bloque la route de Sophie en prenant Chicago → Pittsburgh.',
+    'Alex completes the New York → Los Angeles destination ticket.': 'Alex termine la carte Destination New York → Los Angeles.',
+    /* expert comments */
+    'Safe opening move. Secures an early point without overcommitting.': 'Ouverture prudente. Assure un point rapide sans trop s’engager.',
+    'Good patience. Hand was too weak to commit to a long route.': 'Belle patience. La main était trop faible pour s’engager sur une longue route.',
+    'Excellent read. This forced Sophie to reroute, costing her 3 turns.': 'Excellente lecture. Sophie a dû se réorienter, ce qui lui a coûté 3 tours.',
+    'Decisive finish. Completing this ticket secured the win.': 'Conclusion décisive. Terminer cette destination a assuré la victoire.',
+    /* best moves */
+    'Claiming Denver → Kansas City instead would have opened the western corridor earlier.': 'Prendre Denver → Kansas City aurait ouvert le corridor ouest plus tôt.',
+    'Drawing a destination ticket here had a 40% chance of a high-value card.': 'Piocher une carte Destination ici offrait 40 % de chances d’obtenir une carte de grande valeur.',
+    'This was the best move available. Well played.': 'C’était le meilleur coup possible. Bien joué.',
+    'No better move existed here. Clean execution.': 'Aucun meilleur coup n’existait ici. Exécution parfaite.',
+    /* coach answers */
+    'Great question — on move 3, claiming that route was optimal because Sophie had already collected 6 blue cards.': 'Excellente question — au coup 3, prendre cette route était optimal car Sophie avait déjà rassemblé 6 cartes bleues.',
+    'Blocking is worth it when it costs your opponent more turns than it costs you. Here it set Sophie back 3 turns for a single route.': 'Bloquer en vaut la peine quand cela coûte plus de tours à l’adversaire qu’à vous. Ici, cela a retardé Sophie de 3 tours pour une seule route.',
+    'Holding train cards pays off when you can claim a long route in one go — longer routes score disproportionately more points.': 'Garder ses cartes wagon est payant quand on peut prendre une longue route d’un coup — les routes longues rapportent bien plus de points.',
+    'Destination tickets are high-risk, high-reward: completed ones add to your score, but unfinished ones are subtracted at the end.': 'Les cartes Destination sont à haut risque, haute récompense : terminées, elles ajoutent à votre score, mais inachevées, elles sont soustraites à la fin.',
+    'Yes — once you commit to the western corridor early, you control the longest routes and force opponents into shorter, lower-value plays.': 'Oui — en vous engageant tôt sur le corridor ouest, vous contrôlez les routes les plus longues et forcez vos adversaires vers des coups plus courts et moins payants.',
+    "Locomotives are wild and count as any color, but grabbing a face-up one uses your whole turn, so spend them on routes you can't otherwise complete.": 'Les locomotives sont des jokers et comptent comme n’importe quelle couleur, mais en prendre une face visible utilise tout votre tour : réservez-les aux routes que vous ne pourriez pas terminer autrement.',
+
     /* toasts */
+    'Starting a new session…': 'Démarrage d’une nouvelle session…',
+    'Starting a new online session…': 'Démarrage d’une nouvelle session en ligne…',
     'Opening following list…': 'Ouverture de la liste d’abonnements…',
     'Opening game log…': 'Ouverture du journal de partie…',
     'Opening forum…': 'Ouverture du forum…',
@@ -268,6 +315,10 @@
     [/^Got it, back to step (\d+)$/, 'Compris, retour à l’étape $1'],
     [/^(.+) added$/, '$1 ajouté'],
     [/^Opening (.+)…$/, 'Ouverture de $1…'],
+    [/^(\d+) players$/, '$1 joueurs'],
+    [/^(.+) · (\d+) players$/, '$1 · $2 joueurs'],
+    [/^Move (\d+) \/ (\d+)$/, 'Coup $1 / $2'],
+    [/^(\d+) moves analyzed by (.+)$/, '$1 coups analysés par $2'],
   ];
 
   let LANG = (function () {

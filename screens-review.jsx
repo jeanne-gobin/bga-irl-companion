@@ -97,7 +97,7 @@ function SessionDetailScreen({ go, toast }) {
                 <Badge tone="blue" style={{ fontSize: 10 }}>{d.type}</Badge>
                 <Badge tone="teal" sketch style={{ fontSize: 10 }}><Icon name="trophy" size={12} stroke="#fff" strokeWidth={2.4} />{d.result}</Badge>
                 <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-label)', fontSize: 11, color: 'rgba(255,255,255,0.82)' }}>
-                  {d.duration} · {d.players.length} players
+                  {`${d.duration} · ${d.players.length} players`}
                 </span>
               </div>
               <h1 style={{ margin: 0, fontFamily: 'var(--font-headline)', fontWeight: 800, fontSize: 27, lineHeight: 1.04, color: '#fff', textWrap: 'pretty', textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>{d.title}</h1>
@@ -133,7 +133,7 @@ function SessionDetailScreen({ go, toast }) {
               <div style={{ flex: 1, minWidth: 0, padding: '20px 14px 16px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-label)', fontWeight: 700, fontSize: 10, letterSpacing: '0.12em', color: 'var(--ink-soft)', marginBottom: 5 }}>GAME REVIEW</div>
                 <div style={{ fontFamily: 'var(--font-headline)', fontWeight: 800, fontSize: 19, lineHeight: 1.08, color: 'var(--ink)', textWrap: 'pretty' }}>Relive your winning run</div>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--ink-soft)', marginTop: 5 }}>{REVIEW_MOVES.length} moves analyzed by @MeepleMaster</div>
+                <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--ink-soft)', marginTop: 5 }}>{`${REVIEW_MOVES.length} moves analyzed by @MeepleMaster`}</div>
               </div>
               {/* right: game thumbnail with play button */}
               <div style={{ position: 'relative', flex: 'none', width: 104, alignSelf: 'stretch', borderLeft: '2px solid var(--ink)' }}>
@@ -354,7 +354,7 @@ function GameReviewScreen({ go, toast }) {
           }}>
             {/* header: move count + REVIEW / BEST MOVE toggle */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
-              <span style={{ fontFamily: 'var(--font-label)', fontWeight: 700, fontSize: 12, letterSpacing: '0.04em', color: 'var(--fg3)' }}>Move {idx + 1} / {total}</span>
+              <span style={{ fontFamily: 'var(--font-label)', fontWeight: 700, fontSize: 12, letterSpacing: '0.04em', color: 'var(--fg3)' }}>{`Move ${idx + 1} / ${total}`}</span>
               <div style={{ display: 'inline-flex', border: '2px solid var(--ink)', borderRadius: 999, overflow: 'hidden', boxShadow: 'var(--shadow-sticker-sm)' }}>
                 {[{ id: 'review', label: 'REVIEW' }, { id: 'best', label: 'BEST MOVE' }].map((t, i) => {
                   const active = mode === t.id;

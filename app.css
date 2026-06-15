@@ -118,3 +118,10 @@ body {
   0%   { opacity: 0; transform: translateY(4px); }
   100% { opacity: 1; transform: translateY(0); }
 }
+/* clickable brand logo — subtle press "stamp" returning to the feed */
+.bga-logo-btn {
+  transition: transform 120ms ease, opacity 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bga-logo-btn:hover   { opacity: 0.82; }
+.bga-logo-btn:active  { transform: scale(0.94); opacity: 1; }

@@ -29,6 +29,9 @@ function App() {
     ...s, currentScreen: screen,
     questionSheetOpen: false, optionsSheetOpen: false,
   }));
+  /* expose navigation so the brand logo (rendered deep in primitives) can
+     return to the Feed from anywhere without prop-threading. */
+  window.__bgaGo = go;
   const toast = (msg, icon) => {
     setToastObj({ msg, icon, key: Date.now() });
     if (toastTimer.current) clearTimeout(toastTimer.current);
